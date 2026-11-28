@@ -1,5 +1,3 @@
-@file:Suppress("AssignedValueIsNeverRead")
-
 package com.nordisapps.nordisradiojournal.ui.components
 
 import android.content.Intent
@@ -8,24 +6,21 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material.icons.outlined.StarBorder
+import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -44,7 +39,7 @@ import coil.request.ImageRequest
 import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
-fun RadioStationItem(
+fun StationCard(
     icon: String,
     name: String,
     freq: String,
@@ -68,7 +63,6 @@ fun RadioStationItem(
     var showImageDialog by remember { mutableStateOf(false) }
     val bringIntoViewRequester = remember { BringIntoViewRequester() }
     val scope = rememberCoroutineScope()
-    val rotation by animateFloatAsState(if (expanded) 180f else 0f)
     val hasOnlineStream = !stream.isNullOrBlank() && stream != "-"
     val showCoverageBadge = coverage?.any {
         !it.equals(mainCity, ignoreCase = true)
@@ -79,7 +73,10 @@ fun RadioStationItem(
             .fillMaxWidth()
             .padding(8.dp)
             .bringIntoViewRequester(bringIntoViewRequester),
-        elevation = CardDefaults.cardElevation(4.dp)
+        elevation = CardDefaults.cardElevation(0.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+        )
     ) {
         Column {
             Row(
@@ -137,7 +134,7 @@ fun RadioStationItem(
                         Text(
                             name,
                             style = MaterialTheme.typography.titleMedium,
-                            maxLines = 1,
+                            maxLines = 2,
                             overflow = TextOverflow.Ellipsis
                         )
                         if (hasIssues == true) {
@@ -169,8 +166,6 @@ fun RadioStationItem(
                         )
                     }
 
-
-
                     if (showCoverageBadge) {
                         val coverageText = coverage.let {
                             if (it.size <= 2) it.joinToString(", ")
@@ -188,32 +183,25 @@ fun RadioStationItem(
 
                 IconButton(onClick = { onFavouriteClick() }) {
                     Icon(
-                        imageVector = if (isFavourite) Icons.Filled.Star else Icons.Outlined.StarBorder,
+                        imageVector = if (isFavourite) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
                         contentDescription = null,
-                        modifier = Modifier
-                            .size(24.dp)
+                        tint = if (isFavourite) MaterialTheme.colorScheme.primary
+                        else MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
-
-                Spacer(Modifier.width(8.dp))
 
                 IconButton(
                     onClick = {
-                        expanded = !expanded
-                        if (expanded) {
-                            scope.launch {
-                                delay(180.milliseconds)
-                                bringIntoViewRequester.bringIntoView()
-                            }
-                        }
-                    }
+                        onListenClick()
+                    },
+                    enabled = hasOnlineStream
                 ) {
                     Icon(
-                        imageVector = Icons.Default.ArrowDropDown,
-                        contentDescription = null,
-                        modifier = Modifier.rotate(rotation)
+                        imageVector = Icons.Filled.PlayArrow,
+                        contentDescription = null
                     )
                 }
+
             }
 
             AnimatedVisibility(expanded) {
@@ -292,25 +280,6 @@ fun RadioStationItem(
                                 imageVector = Icons.Default.LocationOn,
                                 contentDescription = null
                             )
-                        }
-
-                        if (hasOnlineStream) {
-                            Button(
-                                onClick = { onListenClick() },
-                                modifier = Modifier.align(Alignment.Center)
-                            )
-                            {
-                                Icon(
-                                    imageVector = Icons.Default.PlayArrow,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(ButtonDefaults.IconSize)
-                                )
-                                Spacer(Modifier.size(ButtonDefaults.IconSpacing))
-                                Text(
-                                    text = stringResource(R.string.btn_listen_online),
-                                    style = MaterialTheme.typography.labelLarge
-                                )
-                            }
                         }
                     }
                 }
