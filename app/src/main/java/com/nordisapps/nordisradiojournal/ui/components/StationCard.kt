@@ -135,17 +135,9 @@ fun StationCard(
                             name,
                             style = MaterialTheme.typography.titleMedium,
                             maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f, fill = false)
                         )
-                        if (hasIssues == true) {
-                            Spacer(Modifier.width(4.dp))
-                            Icon(
-                                imageVector = Icons.Default.Warning,
-                                contentDescription = null,
-                                tint = Color.Gray,
-                                modifier = Modifier.size(14.dp)
-                            )
-                        }
                     }
 
                     Row {
@@ -196,12 +188,19 @@ fun StationCard(
                     },
                     enabled = hasOnlineStream
                 ) {
-                    Icon(
-                        imageVector = Icons.Filled.PlayArrow,
-                        contentDescription = null
-                    )
+                    BadgedBox(
+                        badge = {
+                            if (hasIssues == true && hasOnlineStream) {
+                                Badge(containerColor = Color(0xFFFFB300))
+                            }
+                        }
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.PlayArrow,
+                            contentDescription = null
+                        )
+                    }
                 }
-
             }
 
             AnimatedVisibility(expanded) {
