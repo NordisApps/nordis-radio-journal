@@ -9,6 +9,8 @@ import com.google.firebase.appcheck.debug.DebugAppCheckProviderFactory
 import com.google.firebase.appcheck.playintegrity.PlayIntegrityAppCheckProviderFactory
 import com.google.firebase.initialize
 import com.nordisapps.nordisradiojournal.viewmodel.SharedStateHolder
+import okhttp3.OkHttpClient
+import java.util.concurrent.TimeUnit
 
 class MyApp : Application() {
     lateinit var imageLoader: ImageLoader
@@ -32,7 +34,16 @@ class MyApp : Application() {
             )
         }
 
+        val imageClient = OkHttpClient.Builder()
+            .connectTimeout(8, TimeUnit.SECONDS)
+            .readTimeout(10, TimeUnit.SECONDS)
+            .writeTimeout(10, TimeUnit.SECONDS)
+            .callTimeout(20, TimeUnit.SECONDS)
+            .retryOnConnectionFailure(false)
+            .build()
+
         imageLoader = ImageLoader.Builder(this)
+            .okHttpClient(imageClient)
             .components {
                 add(SvgDecoder.Factory())
             }
