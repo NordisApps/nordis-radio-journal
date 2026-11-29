@@ -59,6 +59,7 @@ import androidx.compose.ui.unit.dp
 import com.nordisapps.nordisradiojournal.R
 import com.nordisapps.nordisradiojournal.data.Station
 import com.nordisapps.nordisradiojournal.ui.components.StationCard
+import com.nordisapps.nordisradiojournal.ui.components.StationDetailsSheet
 import com.nordisapps.nordisradiojournal.ui.helpers.CityLocalization
 import com.nordisapps.nordisradiojournal.ui.helpers.CountryLocalization
 import com.nordisapps.nordisradiojournal.ui.helpers.rememberCategoryDisplayNames
@@ -131,6 +132,8 @@ fun SearchTab(
     var showCitySheet by remember { mutableStateOf(false) }
     var showCoverageSheet by remember { mutableStateOf(false) }
     var showCategorySheet by remember { mutableStateOf(false) }
+    var selectedStation by remember { mutableStateOf<Station?>(null) }
+    val categoryDisplayNames = rememberCategoryDisplayNames()
 
     val focusManager = LocalFocusManager.current
     BackHandler(enabled = isSearchFocused || searchQuery.isNotEmpty()) {
@@ -517,8 +520,6 @@ fun SearchTab(
                     Text(stringResource(R.string.no_stations_found))
                 }
             } else {
-                val categoryDisplayNames = rememberCategoryDisplayNames()
-
                 LazyColumn(
                     modifier = Modifier.padding(horizontal = 8.dp),
                     contentPadding = PaddingValues(bottom = if (hasMiniPlayer) 88.dp else 0.dp)
@@ -531,22 +532,26 @@ fun SearchTab(
                             name = station.name ?: "",
                             freq = station.freq ?: "",
                             city = station.stationCity ?: "",
-                            category = station.category,
-                            categoryDisplayNames = categoryDisplayNames,
                             coverage = station.coverage,
                             mainCity = station.mainCity,
-                            location = station.location ?: "",
-                            ps = station.ps ?: "",
-                            rt = station.rt ?: "",
                             hasIssues = station.hasIssues ?: false,
                             stream = station.stream,
                             isFavourite = favourites.any { it.id == station.id },
                             onFavouriteClick = { onFavouriteClick(station) },
-                            onListenClick = { onListenClick(station) }
+                            onListenClick = { onListenClick(station) },
+                            onDetailsClick = { selectedStation = station }
                         )
                     }
                 }
             }
         }
+    }
+
+    selectedStation?.let { station ->
+        StationDetailsSheet(
+            station = station,
+            categoryDisplayNames = categoryDisplayNames,
+            onDismiss = { selectedStation = null }
+        )
     }
 }

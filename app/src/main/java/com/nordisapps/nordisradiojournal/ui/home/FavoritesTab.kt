@@ -13,6 +13,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -20,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import com.nordisapps.nordisradiojournal.R
 import com.nordisapps.nordisradiojournal.data.Station
 import com.nordisapps.nordisradiojournal.ui.components.StationCard
+import com.nordisapps.nordisradiojournal.ui.components.StationDetailsSheet
 import com.nordisapps.nordisradiojournal.ui.helpers.rememberCategoryDisplayNames
 
 @Composable
@@ -28,6 +33,7 @@ fun FavoritesTab(
     onFavouriteClick: (Station) -> Unit,
     onStationClick: (Station) -> Unit
 ) {
+    var selectedStation by remember { mutableStateOf<Station?>(null) }
     val categoryDisplayNames = rememberCategoryDisplayNames()
 
     if (favourites.isEmpty()) {
@@ -66,20 +72,23 @@ fun FavoritesTab(
                     name = station.name ?: "",
                     freq = station.freq ?: "",
                     city = station.stationCity ?: "",
-                    category = station.category,
-                    categoryDisplayNames = categoryDisplayNames,
                     coverage = station.coverage,
                     mainCity = station.mainCity,
-                    location = station.location ?: "",
-                    ps = station.ps ?: "",
-                    rt = station.rt ?: "",
                     hasIssues = station.hasIssues ?: false,
                     stream = station.stream,
                     isFavourite = true,
                     onFavouriteClick = { onFavouriteClick(station) },
-                    onListenClick = { onStationClick(station) }
+                    onListenClick = { onStationClick(station) },
+                    onDetailsClick = { selectedStation = station }
                 )
             }
         }
+    }
+    selectedStation?.let { station ->
+        StationDetailsSheet(
+            station = station,
+            categoryDisplayNames = categoryDisplayNames,
+            onDismiss = { selectedStation = null }
+        )
     }
 }

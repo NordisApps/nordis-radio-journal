@@ -1,8 +1,5 @@
 package com.nordisapps.nordisradiojournal.ui.components
 
-import android.content.Intent
-import android.widget.Toast
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
@@ -10,13 +7,9 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.relocation.BringIntoViewRequester
-import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Alignment
@@ -27,16 +20,10 @@ import androidx.compose.ui.platform.LocalContext
 import coil.compose.AsyncImagePainter
 import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.window.Dialog
-import com.nordisapps.nordisradiojournal.R
 import com.nordisapps.nordisradiojournal.ui.theme.LocalImageLoader
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import androidx.core.net.toUri
 import coil.request.ImageRequest
-import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 fun StationCard(
@@ -44,25 +31,18 @@ fun StationCard(
     name: String,
     freq: String,
     city: String,
-    category: List<String>? = null,
-    categoryDisplayNames: Map<String, String> = emptyMap(),
     coverage: List<String>? = null,
     mainCity: String? = null,
-    location: String?,
-    ps: String?,
-    rt: String?,
     hasIssues: Boolean?,
     stream: String?,
     isFavourite: Boolean,
     onFavouriteClick: () -> Unit,
-    onListenClick: () -> Unit
+    onListenClick: () -> Unit,
+    onDetailsClick: () -> Unit
 ) {
     val imageLoader = LocalImageLoader.current
     val context = LocalContext.current
-    var expanded by remember { mutableStateOf(false) }
     var showImageDialog by remember { mutableStateOf(false) }
-    val bringIntoViewRequester = remember { BringIntoViewRequester() }
-    val scope = rememberCoroutineScope()
     val hasOnlineStream = !stream.isNullOrBlank() && stream != "-"
     val showCoverageBadge = coverage?.any {
         !it.equals(mainCity, ignoreCase = true)
@@ -71,8 +51,7 @@ fun StationCard(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(8.dp)
-            .bringIntoViewRequester(bringIntoViewRequester),
+            .padding(8.dp),
         elevation = CardDefaults.cardElevation(0.dp),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainerLow
@@ -119,15 +98,7 @@ fun StationCard(
                     modifier = Modifier
                         .weight(1f)
                         .clip(RoundedCornerShape(8.dp))
-                        .clickable {
-                            expanded = !expanded
-                            if (expanded) {
-                                scope.launch {
-                                    delay(180.milliseconds)
-                                    bringIntoViewRequester.bringIntoView()
-                                }
-                            }
-                        }
+                        .clickable { onDetailsClick() }
                         .padding(horizontal = 4.dp)
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -199,87 +170,6 @@ fun StationCard(
                             imageVector = Icons.Filled.PlayArrow,
                             contentDescription = null
                         )
-                    }
-                }
-            }
-
-            AnimatedVisibility(expanded) {
-                Column {
-                    HorizontalDivider()
-
-                    Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-                        if (showCoverageBadge) {
-                            Text(
-                                "${stringResource(R.string.station_coverage)}: ${
-                                    coverage.joinToString(
-                                        ", "
-                                    )
-                                }"
-                            )
-                        }
-                        Text("${stringResource(R.string.station_location)}: ${location ?: "-"}")
-                        if (!category.isNullOrEmpty()) {
-                            val displayCategories =
-                                category.map { key -> categoryDisplayNames[key] ?: key }
-                            Text(
-                                "${stringResource(R.string.category)}: ${
-                                    displayCategories.joinToString(
-                                        ", "
-                                    )
-                                }"
-                            )
-                        }
-                        Text("PS: ${ps ?: "-"}")
-                        Text("RT: ${rt ?: "-"}")
-                    }
-
-                    if (hasIssues == true) {
-                        HorizontalDivider()
-                        Row(
-                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Warning,
-                                contentDescription = null,
-                                tint = Color.Gray,
-                                modifier = Modifier.size(14.dp)
-                            )
-                            Spacer(Modifier.width(4.dp))
-                            Text(
-                                text = stringResource(R.string.station_stream_issues),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
-
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 8.dp)
-                    ) {
-                        IconButton(
-                            onClick = {
-                                if (location == null || location == "-") {
-                                    Toast.makeText(
-                                        context,
-                                        "Location not supported on this station",
-                                        Toast.LENGTH_LONG
-                                    ).show()
-                                } else {
-                                    val uri = "geo:0,0?q=$location, $city".toUri()
-                                    val intent = Intent(Intent.ACTION_VIEW, uri)
-                                    context.startActivity(intent)
-                                }
-                            },
-                            modifier = Modifier.align(Alignment.CenterStart)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.LocationOn,
-                                contentDescription = null
-                            )
-                        }
                     }
                 }
             }
