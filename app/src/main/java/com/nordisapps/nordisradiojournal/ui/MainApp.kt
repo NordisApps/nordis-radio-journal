@@ -6,27 +6,18 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.AccountCircle
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.outlined.AccountCircle
-import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.StarBorder
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -41,14 +32,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.media3.common.util.UnstableApi
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.nordisapps.nordisradiojournal.R
 import com.nordisapps.nordisradiojournal.data.model.AdminState
 import com.nordisapps.nordisradiojournal.data.model.AnnouncementType
+import com.nordisapps.nordisradiojournal.ui.components.CapsuleNavBar
 import com.nordisapps.nordisradiojournal.ui.components.FullPlayer
 import com.nordisapps.nordisradiojournal.ui.components.MiniPlayer
 import com.nordisapps.nordisradiojournal.ui.home.SnowOverlay
@@ -86,6 +81,10 @@ fun MainApp(
 ) {
     val context = LocalContext.current
     val navController = rememberNavController()
+    val density = LocalDensity.current
+    var overlayHeight by remember { mutableStateOf(0.dp) }
+    val isHome = navController.currentBackStackEntryAsState().value?.destination?.route == "home"
+    val bottomInset = if (isHome) overlayHeight else 0.dp
     var showFullPlayer by remember { mutableStateOf(false) }
     var selectedTab by rememberSaveable(initialTab) { mutableIntStateOf(initialTab) }
     val uiState by stationsViewModel.uiStateFlow.collectAsState()
@@ -97,9 +96,7 @@ fun MainApp(
     val isRadioJournalBirthday = LocalDate.now().monthValue == 10 &&
             LocalDate.now().dayOfMonth == 2
 
-
     Box(modifier = Modifier.fillMaxSize()) {
-
         Scaffold(
             topBar = {
                 Column {
@@ -123,6 +120,7 @@ fun MainApp(
                                                         ?.getString("stationId")
                                                 if (stationId == null) "Новая станция" else "Редактирование"
                                             }
+
                                             route?.startsWith("edit_announcement_screen") == true -> {
                                                 val announcementId =
                                                     navController.currentBackStackEntry
@@ -163,7 +161,10 @@ fun MainApp(
                             val route =
                                 navController.currentBackStackEntryAsState().value?.destination?.route
 
-                            if (route?.startsWith("edit_station_screen") != true && route?.startsWith("edit_announcement_screen") != true) {
+                            if (route?.startsWith("edit_station_screen") != true && route?.startsWith(
+                                    "edit_announcement_screen"
+                                ) != true
+                            ) {
                                 IconButton(onClick = {
                                     navController.navigateSingleTop("settings")
                                 }) {
@@ -176,41 +177,6 @@ fun MainApp(
                         }
                     )
                     HorizontalDivider()
-                }
-            },
-            bottomBar = {
-                val route = navController.currentBackStackEntryAsState().value?.destination?.route
-                if (route == "home") {
-                    NavigationBar {
-                        val tabLabels = listOf(
-                            R.string.nav_home,
-                            R.string.nav_search,
-                            R.string.nav_favorites,
-                            R.string.nav_account
-                        )
-                        val tabIcons = listOf(
-                            Icons.Filled.Home to Icons.Outlined.Home,
-                            Icons.Filled.Search to Icons.Outlined.Search,
-                            Icons.Filled.Star to Icons.Outlined.StarBorder,
-                            Icons.Filled.AccountCircle to Icons.Outlined.AccountCircle
-                        )
-                        tabLabels.forEachIndexed { index, labelRes ->
-                            val (filledIcon, outlinedIcon) = tabIcons[index]
-                            NavigationBarItem(
-                                icon = {
-                                    Icon(
-                                        imageVector = if (selectedTab == index) filledIcon else outlinedIcon,
-                                        contentDescription = null
-                                    )
-                                },
-                                label = { Text(stringResource(labelRes)) },
-                                selected = selectedTab == index,
-                                onClick = {
-                                    selectedTab = index
-                                }
-                            )
-                        }
-                    }
                 }
             }
         ) { padding ->
@@ -240,6 +206,7 @@ fun MainApp(
                     userName = userName,
                     userEmail = userEmail,
                     isAdmin = uiState.adminState is AdminState.Admin,
+                    bottomInset = bottomInset,
                     onSignInClick = onSignInClick,
                     onSignOutClick = onSignOutClick,
                     onAdminPanelClick = {
@@ -247,16 +214,29 @@ fun MainApp(
                     }
                 )
 
-                if (navController.currentBackStackEntryAsState().value?.destination?.route == "home") {
-                    playerState.currentStation?.let { station ->
-                        MiniPlayer(
-                            station = station,
-                            trackTitle = playerState.currentTrackTitle,
-                            isPlaying = playerState.isPlaying,
-                            onPlayPauseClick = { playerViewModel.togglePlayPause() },
-                            onClose = { playerViewModel.closePlayer() },
-                            onExpandClick = { showFullPlayer = true },
-                            modifier = Modifier.align(Alignment.BottomCenter)
+                if (isHome) {
+                    Column(
+                        modifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .onSizeChanged { overlayHeight = with(density) { it.height.toDp() } }
+                            .padding(horizontal = 8.dp)
+                            .padding(bottom = 12.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        playerState.currentStation?.let { station ->
+                            MiniPlayer(
+                                station = station,
+                                trackTitle = playerState.currentTrackTitle,
+                                isPlaying = playerState.isPlaying,
+                                onPlayPauseClick = { playerViewModel.togglePlayPause() },
+                                onClose = { playerViewModel.closePlayer() },
+                                onExpandClick = { showFullPlayer = true }
+                            )
+                        }
+                        CapsuleNavBar(
+                            selectedTab = selectedTab,
+                            onTabSelected = { selectedTab = it }
                         )
                     }
                 }

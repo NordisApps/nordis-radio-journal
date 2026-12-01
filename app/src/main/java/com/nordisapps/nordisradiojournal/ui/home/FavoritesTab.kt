@@ -2,13 +2,14 @@ package com.nordisapps.nordisradiojournal.ui.home
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.StarBorder
+import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -20,6 +21,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.nordisapps.nordisradiojournal.R
 import com.nordisapps.nordisradiojournal.data.Station
@@ -31,7 +33,8 @@ import com.nordisapps.nordisradiojournal.ui.helpers.rememberCategoryDisplayNames
 fun FavoritesTab(
     favourites: List<Station>,
     onFavouriteClick: (Station) -> Unit,
-    onStationClick: (Station) -> Unit
+    onStationClick: (Station) -> Unit,
+    bottomInset: Dp
 ) {
     var selectedStation by remember { mutableStateOf<Station?>(null) }
     val categoryDisplayNames = rememberCategoryDisplayNames()
@@ -45,7 +48,7 @@ fun FavoritesTab(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Icon(
-                    imageVector = Icons.Outlined.StarBorder,
+                    imageVector = Icons.Outlined.FavoriteBorder,
                     contentDescription = null,
                     modifier = Modifier.size(64.dp),
                     tint = MaterialTheme.colorScheme.outline
@@ -59,7 +62,9 @@ fun FavoritesTab(
             }
         }
     } else {
-        LazyColumn {
+        LazyColumn(
+            contentPadding = PaddingValues(bottom = bottomInset + 16.dp)
+        ) {
             items(
                 count = favourites.size,
                 key = { index ->

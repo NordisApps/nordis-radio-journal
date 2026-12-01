@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Dp
 import androidx.lifecycle.Lifecycle
 import androidx.media3.common.util.UnstableApi
 import androidx.navigation.NavController
@@ -56,6 +57,7 @@ fun AppNavigation(
     userName: String?,
     userEmail: String?,
     isAdmin: Boolean,
+    bottomInset: Dp,
     onSignInClick: () -> Unit,
     onSignOutClick: () -> Unit,
     onAdminPanelClick: () -> Unit
@@ -93,6 +95,7 @@ fun AppNavigation(
                 onSignInClick = onSignInClick,
                 onSignOutClick = onSignOutClick,
                 isAdmin = isAdmin,
+                bottomInset = bottomInset,
                 onAdminPanelClick = onAdminPanelClick
             )
         }

@@ -55,6 +55,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.nordisapps.nordisradiojournal.R
 import com.nordisapps.nordisradiojournal.data.Station
@@ -68,7 +69,7 @@ data class LocationItem(val key: String, val displayName: String)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SearchTab(
+fun StationsTab(
     searchQuery: String,
     selectedCountryKey: String?,
     selectedCityKey: String?,
@@ -86,7 +87,7 @@ fun SearchTab(
     onListenClick: (Station) -> Unit,
     selectedCategoryKeys: Set<String>,
     onCategorySelected: (Set<String>) -> Unit,
-    hasMiniPlayer: Boolean
+    bottomInset: Dp
 ) {
     var isSearchFocused by rememberSaveable { mutableStateOf(false) }
 
@@ -522,7 +523,7 @@ fun SearchTab(
             } else {
                 LazyColumn(
                     modifier = Modifier.padding(horizontal = 8.dp),
-                    contentPadding = PaddingValues(bottom = if (hasMiniPlayer) 88.dp else 0.dp)
+                    contentPadding = PaddingValues(bottom = bottomInset + 16.dp)
                 ) {
                     items(
                         filteredStations,

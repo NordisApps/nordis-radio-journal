@@ -1,6 +1,6 @@
 <resources>
     <string name="nav_home">Acasă</string>
-    <string name="nav_search">Căutare</string>
+    <string name="nav_stations">Posturi</string>
     <string name="nav_favorites">Favorite</string>
     <string name="nav_listen">Asculta</string>
     <string name="app_name">Radio Journal</string>

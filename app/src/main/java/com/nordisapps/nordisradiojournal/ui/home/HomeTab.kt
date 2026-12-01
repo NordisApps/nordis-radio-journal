@@ -31,6 +31,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.nordisapps.nordisradiojournal.data.model.Announcement
 import com.nordisapps.nordisradiojournal.R
@@ -50,7 +51,7 @@ fun HomeTab(
     onFactsLoad: () -> Unit,
     onAnnouncementClick: (Announcement) -> Unit,
     onStationClick: (Station) -> Unit,
-    hasMiniPlayer: Boolean
+    bottomInset: Dp
 ) {
     var showLoadingIndicator by remember { mutableStateOf(false) }
 
@@ -183,6 +184,6 @@ fun HomeTab(
             }
         }
 
-        Spacer(Modifier.height(if (hasMiniPlayer) 80.dp else 16.dp))
+        Spacer(Modifier.height(bottomInset + 16.dp))
     }
 }
