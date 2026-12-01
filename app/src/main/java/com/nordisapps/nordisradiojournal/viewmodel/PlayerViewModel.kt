@@ -11,6 +11,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.media3.common.MediaMetadata
+import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
@@ -84,7 +85,20 @@ class PlayerViewModel(
 
                         mediaController?.addListener(object : Player.Listener {
                             override fun onIsPlayingChanged(isPlaying: Boolean) {
-                                shared.update { it.copy(isPlaying = isPlaying) }
+                                shared.update {
+                                    it.copy(
+                                        isPlaying = isPlaying,
+                                        isConnecting = !isPlaying && it.isConnecting
+                                    )
+                                }
+                            }
+
+                            override fun onPlaybackStateChanged(playbackState: Int) {
+                                shared.update { it.copy(isConnecting = playbackState == Player.STATE_BUFFERING) }
+                            }
+
+                            override fun onPlayerError(error: PlaybackException) {
+                                shared.update { it.copy(isConnecting = false) }
                             }
 
                             override fun onMediaMetadataChanged(mediaMetadata: MediaMetadata) {
@@ -133,7 +147,8 @@ class PlayerViewModel(
                 it.copy(
                     currentStation = station,
                     currentTrackTitle = null,
-                    isPlaying = true
+                    isPlaying = true,
+                    isConnecting = true
                 )
             }
             onStationPlayed(station)
@@ -143,7 +158,7 @@ class PlayerViewModel(
     fun togglePlayPause() {
         val state = shared.uiState.value
 
-        if (state.isPlaying) {
+        if (state.isPlaying || state.isConnecting) {
             stopPlayback()
         } else {
             state.currentStation?.let {
@@ -163,6 +178,7 @@ class PlayerViewModel(
                 currentStation = null,
                 currentTrackTitle = null,
                 isPlaying = false,
+                isConnecting = false,
                 currentBitrate = null
             )
         }
@@ -177,6 +193,7 @@ class PlayerViewModel(
         shared.update {
             it.copy(
                 isPlaying = false,
+                isConnecting = false,
                 currentTrackTitle = null,
                 currentBitrate = null
             )

@@ -186,6 +186,7 @@ fun MainApp(
                                 station = station,
                                 trackTitle = playerState.currentTrackTitle,
                                 isPlaying = playerState.isPlaying,
+                                isConnecting = playerState.isConnecting,
                                 onPlayPauseClick = { playerViewModel.togglePlayPause() },
                                 onClose = { playerViewModel.closePlayer() },
                                 onExpandClick = { showFullPlayer = true }

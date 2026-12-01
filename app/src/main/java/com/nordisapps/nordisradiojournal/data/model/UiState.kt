@@ -12,6 +12,7 @@ data class UiState(
     val isLoading: Boolean = true,
     val currentStation: Station? = null,
     val isPlaying: Boolean = false,
+    val isConnecting: Boolean = false,
     val currentTrackTitle: String? = null,
     val currentBitrate: Int? = null,
     val recentlyPlayedIds: List<String> = emptyList(),
