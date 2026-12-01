@@ -51,7 +51,9 @@ fun HomeTab(
     onFactsLoad: () -> Unit,
     onAnnouncementClick: (Announcement) -> Unit,
     onStationClick: (Station) -> Unit,
-    bottomInset: Dp
+    bottomInset: Dp,
+    isBirthday: Boolean,
+    isChristmas: Boolean
 ) {
     var showLoadingIndicator by remember { mutableStateOf(false) }
 
@@ -69,6 +71,12 @@ fun HomeTab(
             .verticalScroll(rememberScrollState())
             .padding(vertical = 16.dp)
     ) {
+        HomeHeader(
+            isBirthday = isBirthday,
+            isChristmas = isChristmas,
+            modifier = Modifier.padding(bottom = 16.dp)
+        )
+
         Text(
             text = stringResource(R.string.current_events),
             style = MaterialTheme.typography.titleMedium,

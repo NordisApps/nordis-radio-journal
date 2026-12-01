@@ -49,7 +49,9 @@ fun MainScreen(
     bottomInset: Dp,
     onSignInClick: () -> Unit,
     onSignOutClick: () -> Unit,
-    onAdminPanelClick: () -> Unit
+    onAdminPanelClick: () -> Unit,
+    isBirthday: Boolean,
+    isChristmas: Boolean
 ) {
     val filters by stationsViewModel.filters.collectAsState()
     val filteredStations by stationsViewModel.filteredStations.collectAsState()
@@ -90,7 +92,9 @@ fun MainScreen(
                         onStationClick = { station ->
                             playerViewModel.playStation(station) { recentlyPlayedViewModel.addStationToHistory(it) }
                         },
-                        bottomInset = bottomInset
+                        bottomInset = bottomInset,
+                        isBirthday = isBirthday,
+                        isChristmas = isChristmas
                     )
                 }
 

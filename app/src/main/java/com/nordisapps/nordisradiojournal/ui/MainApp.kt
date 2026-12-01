@@ -13,9 +13,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
@@ -83,7 +81,8 @@ fun MainApp(
     val navController = rememberNavController()
     val density = LocalDensity.current
     var overlayHeight by remember { mutableStateOf(0.dp) }
-    val isHome = navController.currentBackStackEntryAsState().value?.destination?.route == "home"
+    val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
+    val isHome = currentRoute == "home"
     val bottomInset = if (isHome) overlayHeight else 0.dp
     var showFullPlayer by remember { mutableStateOf(false) }
     var selectedTab by rememberSaveable(initialTab) { mutableIntStateOf(initialTab) }
@@ -99,84 +98,40 @@ fun MainApp(
     Box(modifier = Modifier.fillMaxSize()) {
         Scaffold(
             topBar = {
-                Column {
+                if (!isHome) {
                     TopAppBar(
                         title = {
-                            val route =
-                                navController.currentBackStackEntryAsState().value?.destination?.route
-
                             Text(
-                                text = buildString {
-                                    append(
-                                        when {
-                                            route == "settings" -> stringResource(R.string.settings_title)
-                                            route == "player_settings" -> stringResource(R.string.player_settings_title)
-                                            route == "admin_panel" -> "Админ панель"
-                                            route == "about" -> stringResource(R.string.about_app_title)
-                                            route?.startsWith("edit_station_screen") == true -> {
-                                                val stationId =
-                                                    navController.currentBackStackEntry
-                                                        ?.arguments
-                                                        ?.getString("stationId")
-                                                if (stationId == null) "Новая станция" else "Редактирование"
-                                            }
-
-                                            route?.startsWith("edit_announcement_screen") == true -> {
-                                                val announcementId =
-                                                    navController.currentBackStackEntry
-                                                        ?.arguments
-                                                        ?.getString("announcementId")
-                                                if (announcementId == null) "Новый анонс" else "Редактирование анонса"
-                                            }
-
-                                            else -> stringResource(R.string.app_name)
-                                        }
-                                    )
-                                    if (hasChristmasAnnouncement) {
-                                        append(" 🎄")
+                                text = when {
+                                    currentRoute == "settings" -> stringResource(R.string.settings_title)
+                                    currentRoute == "player_settings" -> stringResource(R.string.player_settings_title)
+                                    currentRoute == "admin_panel" -> "Админ панель"
+                                    currentRoute == "about" -> stringResource(R.string.about_app_title)
+                                    currentRoute?.startsWith("edit_station_screen") == true -> {
+                                        val stationId = navController.currentBackStackEntry
+                                            ?.arguments?.getString("stationId")
+                                        if (stationId == null) "Новая станция" else "Редактирование"
                                     }
-                                    if (isRadioJournalBirthday) {
-                                        append(" 🎂")
+
+                                    currentRoute?.startsWith("edit_announcement_screen") == true -> {
+                                        val announcementId = navController.currentBackStackEntry
+                                            ?.arguments?.getString("announcementId")
+                                        if (announcementId == null) "Новый анонс" else "Редактирование анонса"
                                     }
+
+                                    else -> stringResource(R.string.app_name)
                                 }
                             )
                         },
                         navigationIcon = {
-                            val route =
-                                navController.currentBackStackEntryAsState().value?.destination?.route
-                            when {
-                                route == "settings" || route == "player_settings" || route == "admin_panel" || route == "about" || route?.startsWith(
-                                    "edit_station_screen"
-                                ) == true || route?.startsWith("edit_announcement_screen") == true -> {
-                                    IconButton(onClick = { navController.popBackStack() }) {
-                                        Icon(
-                                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                            contentDescription = null
-                                        )
-                                    }
-                                }
-                            }
-                        },
-                        actions = {
-                            val route =
-                                navController.currentBackStackEntryAsState().value?.destination?.route
-
-                            if (route?.startsWith("edit_station_screen") != true && route?.startsWith(
-                                    "edit_announcement_screen"
-                                ) != true
-                            ) {
-                                IconButton(onClick = {
-                                    navController.navigateSingleTop("settings")
-                                }) {
-                                    Icon(
-                                        Icons.Default.Settings,
-                                        contentDescription = "Настройки"
-                                    )
-                                }
+                            IconButton(onClick = { navController.popBackStack() }) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                    contentDescription = null
+                                )
                             }
                         }
                     )
-                    HorizontalDivider()
                 }
             }
         ) { padding ->
@@ -211,7 +166,9 @@ fun MainApp(
                     onSignOutClick = onSignOutClick,
                     onAdminPanelClick = {
                         navController.navigateSingleTop("admin_panel")
-                    }
+                    },
+                    isBirthday = isRadioJournalBirthday,
+                    isChristmas = hasChristmasAnnouncement
                 )
 
                 if (isHome) {

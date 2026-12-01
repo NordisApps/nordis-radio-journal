@@ -60,7 +60,9 @@ fun AppNavigation(
     bottomInset: Dp,
     onSignInClick: () -> Unit,
     onSignOutClick: () -> Unit,
-    onAdminPanelClick: () -> Unit
+    onAdminPanelClick: () -> Unit,
+    isBirthday: Boolean,
+    isChristmas: Boolean
 ) {
     NavHost(
         navController = navController,
@@ -96,7 +98,9 @@ fun AppNavigation(
                 onSignOutClick = onSignOutClick,
                 isAdmin = isAdmin,
                 bottomInset = bottomInset,
-                onAdminPanelClick = onAdminPanelClick
+                onAdminPanelClick = onAdminPanelClick,
+                isBirthday = isBirthday,
+                isChristmas = isChristmas
             )
         }
         composable("settings") {

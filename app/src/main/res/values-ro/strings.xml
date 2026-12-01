@@ -88,4 +88,9 @@
     <string name="clear">Ștergeți</string>
     <string name="nav_account">Cont</string>
     <string name="not_signed_in">Neautentificat</string>
+    <string name="greeting_morning">Bună dimineața</string>
+    <string name="greeting_day">Bună ziua</string>
+    <string name="greeting_evening">Bună seara</string>
+    <string name="greeting_night">Nu poți dormi?</string>
+    <string name="greeting_birthday">La mulți ani, Radio Journal!</string>
 </resources>

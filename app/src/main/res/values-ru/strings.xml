@@ -88,4 +88,9 @@
     <string name="clear">Очистить</string>
     <string name="nav_account">Аккаунт</string>
     <string name="not_signed_in">Вы не авторизованы</string>
+    <string name="greeting_morning">Доброе утро</string>
+    <string name="greeting_day">Добрый день</string>
+    <string name="greeting_evening">Добрый вечер</string>
+    <string name="greeting_night">Не спится?</string>
+    <string name="greeting_birthday">С днём рождения, Radio Journal!</string>
 </resources>
