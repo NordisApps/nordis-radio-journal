@@ -1,5 +1,3 @@
-@file:Suppress("AssignedValueIsNeverRead")
-
 package com.nordisapps.nordisradiojournal.ui.components
 
 import android.annotation.SuppressLint
@@ -13,10 +11,10 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bedtime
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.PauseCircleFilled
 import androidx.compose.material.icons.filled.PlayCircleFilled
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -262,7 +260,7 @@ fun FullPlayer(
                             modifier = Modifier.size(56.dp)
                         ) {
                             Icon(
-                                imageVector = if (isFavourite) Icons.Filled.Star else Icons.Default.StarBorder,
+                                imageVector = if (isFavourite) Icons.Filled.Favorite else Icons.Default.FavoriteBorder,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.fillMaxSize()

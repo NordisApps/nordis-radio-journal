@@ -2,24 +2,15 @@
     <string name="nav_home">Acasă</string>
     <string name="nav_stations">Posturi</string>
     <string name="nav_favorites">Favorite</string>
-    <string name="nav_listen">Asculta</string>
     <string name="app_name">Radio Journal</string>
-    <string name="title_search_stations">Stații de căutare</string>
-    <string name="title_favorites">Favorite</string>
-    <string name="title_online_radio">Online Radio</string>
-    <string name="settings_title">Setări</string>
     <string name="sign_in">Conectare</string>
     <string name="sign_out">Sign Out</string>
-    <string name="btn_listen_online">Ascultă online</string>
-    <string name="btn_settings">Setări</string>
     <string name="cancel">Anula</string>
     <string name="search_placeholder">Căutare globală…</string>
     <string name="search_or_filter_prompt">Găsiți stații folosind căutarea\nsau folosiți filtre după țară și oraș</string>
     <string name="select_country">Selectați o țară</string>
     <string name="select_city">Oraș</string>
     <string name="no_favorite_stations">Nu există încă posturi preferate</string>
-    <string name="select_station_to_listen">Selectați un post de ascultat</string>
-    <string name="favorite_stations">Posturi preferate</string>
     <string name="country_romania">Romania</string>
     <string name="country_ukraine">Ukraine</string>
     <string name="city_constanta">Constanta</string>
@@ -48,7 +39,6 @@
     <string name="no_stations_found">Nu s-a găsit nimic</string>
     <string name="recently_played">Ascultat recent</string>
     <string name="current_events">Evenimente actuale</string>
-    <string name="no_active_events">Nu există evenimente curente în acest moment</string>
     <string name="station_stream_issues">Acest radio poate avea probleme de streaming (streaming întrerupt sau instabil)</string>
     <string name="theme">Temă</string>
     <string name="select_theme">Selectați tema</string>
@@ -77,7 +67,7 @@
     <string name="select_category">Selectați categoria</string>
     <string name="category">Categorie</string>
     <string name="player_settings_title">Setări player</string>
-    <string name="player_setting_show_speed">Afișează viteza rețelei</string>
+    <string name="player_setting_show_speed">Viteza rețelei</string>
     <string name="player_setting_show_speed_desc">Afișează indicatorul de stabilitate a conexiunii în timpul ascultării</string>
     <string name="player_setting_icy_metadata">Metadate ICY</string>
     <string name="player_setting_icy_metadata_desc">Afișează titlul piesei din fluxul stației</string>
@@ -93,4 +83,9 @@
     <string name="greeting_evening">Bună seara</string>
     <string name="greeting_night">Nu poți dormi?</string>
     <string name="greeting_birthday">La mulți ani, Radio Journal!</string>
+    <string name="about_version">Versiunea %1$s</string>
+    <string name="about_privacy">Politica de confidențialitate</string>
+    <string name="about_license">Licență</string>
+    <string name="about_eula">Acord de licență (EULA)</string>
+    <string name="about_oss_licenses">Licențe open-source</string>
 </resources>

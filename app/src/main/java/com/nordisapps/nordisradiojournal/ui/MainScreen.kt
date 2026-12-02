@@ -8,6 +8,7 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -24,6 +25,7 @@ import com.nordisapps.nordisradiojournal.ui.home.AnnouncementDetailSheet
 import com.nordisapps.nordisradiojournal.ui.home.FavoritesTab
 import com.nordisapps.nordisradiojournal.ui.home.HomeTab
 import com.nordisapps.nordisradiojournal.ui.home.StationsTab
+import com.nordisapps.nordisradiojournal.ui.theme.ThemeMode
 import com.nordisapps.nordisradiojournal.viewmodel.AnnouncementsViewModel
 import com.nordisapps.nordisradiojournal.viewmodel.FavouritesViewModel
 import com.nordisapps.nordisradiojournal.viewmodel.PlayerViewModel
@@ -47,9 +49,14 @@ fun MainScreen(
     userEmail: String?,
     isAdmin: Boolean,
     bottomInset: Dp,
+    onLanguageChange: (String) -> Unit,
+    currentTheme: ThemeMode,
+    onThemeChange: (ThemeMode) -> Unit,
     onSignInClick: () -> Unit,
     onSignOutClick: () -> Unit,
     onAdminPanelClick: () -> Unit,
+    onPlayerSettingsClick: () -> Unit,
+    onAboutClick: () -> Unit,
     isBirthday: Boolean,
     isChristmas: Boolean
 ) {
@@ -65,7 +72,7 @@ fun MainScreen(
         announcementsViewModel.translateAnnouncements(currentLanguage)
     }
 
-    Column(modifier = Modifier.fillMaxSize()) {
+    Column(modifier = Modifier.fillMaxSize().statusBarsPadding()) {
         AnimatedContent(
             modifier = Modifier.fillMaxSize(),
             targetState = selectedTab,
@@ -144,9 +151,16 @@ fun MainScreen(
                         userName = userName,
                         userEmail = userEmail,
                         isAdmin = isAdmin,
+                        currentLanguage = currentLanguage,
+                        onLanguageChange = onLanguageChange,
+                        currentTheme = currentTheme,
+                        onThemeChange = onThemeChange,
                         onSignInClick = onSignInClick,
                         onSignOutClick = onSignOutClick,
-                        onAdminPanelClick = onAdminPanelClick
+                        onAdminPanelClick = onAdminPanelClick,
+                        onPlayerClick = onPlayerSettingsClick,
+                        onAboutClick = onAboutClick,
+                        bottomInset = bottomInset
                     )
                 }
             }

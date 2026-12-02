@@ -16,10 +16,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.EventBusy
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -56,6 +53,7 @@ fun HomeTab(
     isChristmas: Boolean
 ) {
     var showLoadingIndicator by remember { mutableStateOf(false) }
+    val showAnnouncements = isLoading || announcements.isNotEmpty()
 
     LaunchedEffect(isLoading) {
         if (isLoading) {
@@ -77,78 +75,62 @@ fun HomeTab(
             modifier = Modifier.padding(bottom = 16.dp)
         )
 
-        Text(
-            text = stringResource(R.string.current_events),
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier
-                .padding(horizontal = 16.dp)
-                .padding(bottom = 16.dp)
-        )
-        when {
-            isLoading && showLoadingIndicator -> {
-                Box(
+        AnimatedVisibility(
+            visible = showAnnouncements,
+            enter = fadeIn() + expandVertically(),
+            exit = fadeOut() + shrinkVertically()
+        ) {
+            Column {
+                Text(
+                    text = stringResource(R.string.current_events),
+                    style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier
-                        .fillMaxWidth()
                         .padding(horizontal = 16.dp)
-                        .height(140.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    CircularProgressIndicator()
-                }
-            }
-
-            isLoading -> {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp)
-                        .height(140.dp)
+                        .padding(bottom = 16.dp)
                 )
-            }
-
-            announcements.isEmpty() -> {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp)
-                        .height(140.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Icon(
-                            imageVector = Icons.Outlined.EventBusy,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        Spacer(Modifier.height(8.dp))
-                        Text(
-                            text = stringResource(R.string.no_active_events),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
-            }
-
-            else -> {
-                LazyRow(
-                    contentPadding = PaddingValues(horizontal = 16.dp)
-                ) {
-                    items(announcements) { announcement ->
+                when {
+                    isLoading && showLoadingIndicator -> {
                         Box(
                             modifier = Modifier
-                                .padding(end = 12.dp)
-                                .fillParentMaxWidth(0.9f)
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp)
+                                .height(140.dp),
+                            contentAlignment = Alignment.Center
                         ) {
-                            AnnouncementCard(
-                                emoji = announcement.emoji,
-                                title = announcement.title,
-                                description = announcement.description,
-                                imageUrl = announcement.imageUrl,
-                                actionText = announcement.actionText,
-                                isTranslating = isTranslating,
-                                onActionClick = { onAnnouncementClick(announcement) }
-                            )
+                            CircularProgressIndicator()
+                        }
+                    }
+
+                    isLoading -> {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp)
+                                .height(140.dp)
+                        )
+                    }
+
+                    else -> {
+                        LazyRow(
+                            contentPadding = PaddingValues(horizontal = 16.dp)
+                        ) {
+                            items(announcements) { announcement ->
+                                Box(
+                                    modifier = Modifier
+                                        .padding(end = 12.dp)
+                                        .fillParentMaxWidth(0.9f)
+                                ) {
+                                    AnnouncementCard(
+                                        emoji = announcement.emoji,
+                                        title = announcement.title,
+                                        description = announcement.description,
+                                        imageUrl = announcement.imageUrl,
+                                        actionText = announcement.actionText,
+                                        isTranslating = isTranslating,
+                                        onActionClick = { onAnnouncementClick(announcement) }
+                                    )
+                                }
+                            }
                         }
                     }
                 }

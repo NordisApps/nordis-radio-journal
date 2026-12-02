@@ -2,22 +2,13 @@
     <string name="nav_home">Главная</string>
     <string name="nav_stations">Станции</string>
     <string name="nav_favorites">Избранное</string>
-    <string name="nav_listen">Слушать</string>
     <string name="app_name">Radio Journal</string>
-    <string name="title_search_stations">Поиск станций</string>
-    <string name="title_favorites">Избранное</string>
-    <string name="title_online_radio">Онлайн Радио</string>
-    <string name="settings_title">Настройки</string>
-    <string name="btn_listen_online">Слушать онлайн</string>
-    <string name="btn_settings">Настройки</string>
     <string name="cancel">Отмена</string>
     <string name="search_placeholder">Поиск…</string>
     <string name="search_or_filter_prompt">Найдите станции с помощью поиска\nили используйте фильтры по стране и городу.</string>
     <string name="select_country">Выберите страну</string>
     <string name="select_city">Город</string>
     <string name="no_favorite_stations">Пока нет избранных станций</string>
-    <string name="select_station_to_listen">Выберите станцию для прослушивания</string>
-    <string name="favorite_stations">Избранные станции</string>
     <string name="country_romania">Румыния</string>
     <string name="country_ukraine">Украина</string>
     <string name="city_constanta">Констанца</string>
@@ -48,7 +39,6 @@
     <string name="no_stations_found">Ничего не найдено</string>
     <string name="recently_played">Недавно прослушано</string>
     <string name="current_events">Актуальные события</string>
-    <string name="no_active_events">В данный момент нет никаких текущих событий</string>
     <string name="station_stream_issues">У этой радиостанции могут быть проблемы с потоком (неработающий или нестабильный поток)</string>
     <string name="theme">Тема</string>
     <string name="select_theme">Выберите тему</string>
@@ -77,7 +67,7 @@
     <string name="select_category">Выбрать категорию</string>
     <string name="category">Категория</string>
     <string name="player_settings_title">Настройки плеера</string>
-    <string name="player_setting_show_speed">Показывать скорость соединения</string>
+    <string name="player_setting_show_speed">Скорость соединения</string>
     <string name="player_setting_show_speed_desc">Отображать индикатор стабильности соединения при прослушивании</string>
     <string name="player_setting_icy_metadata">ICY-метаданные</string>
     <string name="player_setting_icy_metadata_desc">Показывать название трека из потока станции</string>
@@ -93,4 +83,9 @@
     <string name="greeting_evening">Добрый вечер</string>
     <string name="greeting_night">Не спится?</string>
     <string name="greeting_birthday">С днём рождения, Radio Journal!</string>
+    <string name="about_version">Версия %1$s</string>
+    <string name="about_privacy">Политика конфиденциальности</string>
+    <string name="about_license">Лицензия</string>
+    <string name="about_eula">Лицензионное соглашение (EULA)</string>
+    <string name="about_oss_licenses">Лицензии открытого ПО</string>
 </resources>

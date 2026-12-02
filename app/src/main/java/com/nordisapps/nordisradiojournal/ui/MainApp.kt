@@ -9,16 +9,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -33,12 +28,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.media3.common.util.UnstableApi
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.nordisapps.nordisradiojournal.R
 import com.nordisapps.nordisradiojournal.data.model.AdminState
 import com.nordisapps.nordisradiojournal.data.model.AnnouncementType
 import com.nordisapps.nordisradiojournal.ui.components.CapsuleNavBar
@@ -56,7 +49,6 @@ import com.nordisapps.nordisradiojournal.viewmodel.StationsViewModel
 import java.time.LocalDate
 
 @androidx.annotation.OptIn(UnstableApi::class)
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainApp(
     playerViewModel: PlayerViewModel,
@@ -97,43 +89,7 @@ fun MainApp(
 
     Box(modifier = Modifier.fillMaxSize()) {
         Scaffold(
-            topBar = {
-                if (!isHome) {
-                    TopAppBar(
-                        title = {
-                            Text(
-                                text = when {
-                                    currentRoute == "settings" -> stringResource(R.string.settings_title)
-                                    currentRoute == "player_settings" -> stringResource(R.string.player_settings_title)
-                                    currentRoute == "admin_panel" -> "Админ панель"
-                                    currentRoute == "about" -> stringResource(R.string.about_app_title)
-                                    currentRoute?.startsWith("edit_station_screen") == true -> {
-                                        val stationId = navController.currentBackStackEntry
-                                            ?.arguments?.getString("stationId")
-                                        if (stationId == null) "Новая станция" else "Редактирование"
-                                    }
-
-                                    currentRoute?.startsWith("edit_announcement_screen") == true -> {
-                                        val announcementId = navController.currentBackStackEntry
-                                            ?.arguments?.getString("announcementId")
-                                        if (announcementId == null) "Новый анонс" else "Редактирование анонса"
-                                    }
-
-                                    else -> stringResource(R.string.app_name)
-                                }
-                            )
-                        },
-                        navigationIcon = {
-                            IconButton(onClick = { navController.popBackStack() }) {
-                                Icon(
-                                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                    contentDescription = null
-                                )
-                            }
-                        }
-                    )
-                }
-            }
+            contentWindowInsets = WindowInsets.navigationBars
         ) { padding ->
             Box(
                 Modifier

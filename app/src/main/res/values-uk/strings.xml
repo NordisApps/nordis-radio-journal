@@ -2,24 +2,15 @@
     <string name="nav_home">Головна</string>
     <string name="nav_stations">Станції</string>
     <string name="nav_favorites">Улюблені</string>
-    <string name="nav_listen">Слухати</string>
     <string name="app_name">Radio Journal</string>
-    <string name="title_search_stations">Пошук станцій</string>
-    <string name="title_favorites">Улюблені</string>
-    <string name="title_online_radio">Онлайн Радіо</string>
-    <string name="settings_title">Налаштування</string>
     <string name="sign_in">Увійти</string>
     <string name="sign_out">Вийти</string>
-    <string name="btn_listen_online">Слухати онлайн</string>
-    <string name="btn_settings">Налаштування</string>
     <string name="cancel">Скасувати</string>
     <string name="search_placeholder">Глобальний пошук…</string>
     <string name="search_or_filter_prompt">Знайдіть станції за допомогою пошуку\nабо скористайтеся фільтрами за країною та містом</string>
     <string name="select_country">Виберіть країну</string>
     <string name="select_city">Місто</string>
     <string name="no_favorite_stations">Ще немає улюблених станцій</string>
-    <string name="select_station_to_listen">Виберіть станцію для прослуховування</string>
-    <string name="favorite_stations">Улюблені станції</string>
     <string name="country_romania">Румунія</string>
     <string name="country_ukraine">Україна</string>
     <string name="city_constanta">Констанца</string>
@@ -48,7 +39,6 @@
     <string name="no_stations_found">Нічого не знайдено</string>
     <string name="recently_played">Нещодавно прослухано</string>
     <string name="current_events">Актуальні події</string>
-    <string name="no_active_events">Наразі немає актуальних подій</string>
     <string name="station_stream_issues">У цієї радіостанції можуть бути проблеми з потоком (непрацюючий або нестабільний потік)</string>
     <string name="theme">Тема</string>
     <string name="select_theme">Оберіть тему</string>
@@ -77,7 +67,7 @@
     <string name="select_category">Вибрати категорію</string>
     <string name="category">Категорія</string>
     <string name="player_settings_title">Налаштування плеєра</string>
-    <string name="player_setting_show_speed">Показувати швидкість з\'єднання</string>
+    <string name="player_setting_show_speed">Швидкість з\'єднання</string>
     <string name="player_setting_show_speed_desc">Відображати індикатор стабільності з\'єднання під час прослуховування</string>
     <string name="player_setting_icy_metadata">ICY-метадані</string>
     <string name="player_setting_icy_metadata_desc">Показувати назву треку з потоку станції</string>
@@ -93,4 +83,9 @@
     <string name="greeting_evening">Добрий вечір</string>
     <string name="greeting_night">Не спиться?</string>
     <string name="greeting_birthday">З днем народження, Radio Journal!</string>
+    <string name="about_version">Версія %1$s</string>
+    <string name="about_privacy">Політика конфіденційності</string>
+    <string name="about_license">Ліцензія</string>
+    <string name="about_eula">Ліцензійна угода (EULA)</string>
+    <string name="about_oss_licenses">Ліцензії відкритого коду</string>
 </resources>

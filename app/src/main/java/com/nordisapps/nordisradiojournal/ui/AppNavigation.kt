@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.lifecycle.Lifecycle
 import androidx.media3.common.util.UnstableApi
@@ -17,12 +18,13 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
+import com.nordisapps.nordisradiojournal.R
 import com.nordisapps.nordisradiojournal.data.Station
-import com.nordisapps.nordisradiojournal.ui.settings.SettingsMenu
 import com.nordisapps.nordisradiojournal.data.model.UiState
 import com.nordisapps.nordisradiojournal.tools.AdminPanelScreen
 import com.nordisapps.nordisradiojournal.tools.EditAnnouncementScreen
 import com.nordisapps.nordisradiojournal.tools.EditStationScreen
+import com.nordisapps.nordisradiojournal.ui.components.ScreenWithTopBar
 import com.nordisapps.nordisradiojournal.ui.settings.AboutScreen
 import com.nordisapps.nordisradiojournal.ui.settings.PlayerSettingsScreen
 import com.nordisapps.nordisradiojournal.ui.theme.ThemeMode
@@ -99,86 +101,85 @@ fun AppNavigation(
                 isAdmin = isAdmin,
                 bottomInset = bottomInset,
                 onAdminPanelClick = onAdminPanelClick,
+                onLanguageChange = onLanguageChange,
+                currentTheme = currentTheme,
+                onThemeChange = onThemeChange,
+                onPlayerSettingsClick = { navController.navigateSingleTop("player_settings") },
+                onAboutClick = { navController.navigateSingleTop("about") },
                 isBirthday = isBirthday,
                 isChristmas = isChristmas
             )
         }
-        composable("settings") {
-            SettingsMenu(
-                currentLanguage = currentLanguage,
-                onLanguageChange = { langCode ->
-                    onLanguageChange(langCode)
-                },
-                currentTheme = currentTheme,
-                onThemeChange = onThemeChange,
-                onAboutClick = { navController.navigateSingleTop("about") },
-                onPlayerSettingsClick = { navController.navigateSingleTop("player_settings") }
-            )
-        }
         composable("about") {
-            AboutScreen()
+            ScreenWithTopBar(stringResource(R.string.about_app_title), { navController.popBackStack() }) {
+                AboutScreen()
+            }
         }
         composable("player_settings") {
-            PlayerSettingsScreen()
+            ScreenWithTopBar(stringResource(R.string.player_settings_title), { navController.popBackStack() }) {
+                PlayerSettingsScreen()
+            }
         }
         composable("admin_panel") {
             LaunchedEffect(Unit) {
                 announcementsViewModel.loadAllAnnouncementsForAdmin()
             }
-            AdminPanelScreen(
-                uiState = uiState,
-                stations = stations,
-                onDeleteStationClicked = { station ->
-                    adminViewModel.deleteStation(
-                        station = station,
-                        onSuccess = {
-                            Toast.makeText(
-                                context, "Станция \"${station.name}\" удалена",
-                                Toast.LENGTH_SHORT
-                            ).show()
-                        },
-                        onFailure = { error ->
-                            Toast.makeText(
-                                context,
-                                "Ошибка удаления: ${error.message}",
-                                Toast.LENGTH_LONG
-                            ).show()
-                        }
-                    )
-                },
-                onAddStationClicked = {
-                    val nextId = (stations.maxOfOrNull { it.displayId ?: 0 }
-                        ?: 0) + 1
-                    navController.navigateSingleTop("edit_station_screen?nextDisplayId=$nextId")
-                },
-                onEditStationClicked = { station ->
-                    navController.navigateSingleTop("edit_station_screen?stationId=${station.id}&nextDisplayId=null")
-                },
-                onAddAnnouncementClicked = {
-                    navController.navigateSingleTop("edit_announcement_screen?announcementId=null")
-                },
-                onEditAnnouncementClicked = { announcement ->
-                    navController.navigateSingleTop("edit_announcement_screen?announcementId=${announcement.id}")
-                },
-                onDeleteAnnouncementClicked = { announcement ->
-                    announcementsViewModel.deleteAnnouncement(
-                        announcement = announcement,
-                        onSuccess = {
-                            Toast.makeText(
-                                context, "Анонс \"${announcement.title}\" удалён",
-                                Toast.LENGTH_SHORT
-                            ).show()
-                        },
-                        onFailure = { error ->
-                            Toast.makeText(
-                                context,
-                                "Ошибка удаления: ${error.message}",
-                                Toast.LENGTH_LONG
-                            ).show()
-                        }
-                    )
-                }
-            )
+            ScreenWithTopBar("Админ панель", { navController.popBackStack() }) {
+                AdminPanelScreen(
+                    uiState = uiState,
+                    stations = stations,
+                    onDeleteStationClicked = { station ->
+                        adminViewModel.deleteStation(
+                            station = station,
+                            onSuccess = {
+                                Toast.makeText(
+                                    context, "Станция \"${station.name}\" удалена",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            },
+                            onFailure = { error ->
+                                Toast.makeText(
+                                    context,
+                                    "Ошибка удаления: ${error.message}",
+                                    Toast.LENGTH_LONG
+                                ).show()
+                            }
+                        )
+                    },
+                    onAddStationClicked = {
+                        val nextId = (stations.maxOfOrNull { it.displayId ?: 0 }
+                            ?: 0) + 1
+                        navController.navigateSingleTop("edit_station_screen?nextDisplayId=$nextId")
+                    },
+                    onEditStationClicked = { station ->
+                        navController.navigateSingleTop("edit_station_screen?stationId=${station.id}&nextDisplayId=null")
+                    },
+                    onAddAnnouncementClicked = {
+                        navController.navigateSingleTop("edit_announcement_screen?announcementId=null")
+                    },
+                    onEditAnnouncementClicked = { announcement ->
+                        navController.navigateSingleTop("edit_announcement_screen?announcementId=${announcement.id}")
+                    },
+                    onDeleteAnnouncementClicked = { announcement ->
+                        announcementsViewModel.deleteAnnouncement(
+                            announcement = announcement,
+                            onSuccess = {
+                                Toast.makeText(
+                                    context, "Анонс \"${announcement.title}\" удалён",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            },
+                            onFailure = { error ->
+                                Toast.makeText(
+                                    context,
+                                    "Ошибка удаления: ${error.message}",
+                                    Toast.LENGTH_LONG
+                                ).show()
+                            }
+                        )
+                    }
+                )
+            }
         }
         composable(
             route = "edit_station_screen?stationId={stationId}&nextDisplayId={nextDisplayId}",
@@ -194,33 +195,38 @@ fun AppNavigation(
             )
         ) { backStackEntry ->
             val stationId = backStackEntry.arguments?.getString("stationId")
-            val nextDisplayId =
-                backStackEntry.arguments?.getString("nextDisplayId")?.toIntOrNull()
-            EditStationScreen(
-                stationId = stationId,
-                stations = stations,
-                nextDisplayId = nextDisplayId,
-                onSaveStation = { stationToSave ->
-                    adminViewModel.saveStation(
-                        station = stationToSave,
-                        onSuccess = {
-                            navController.popBackStack()
-                            Toast.makeText(
-                                context,
-                                "Станция сохранена!",
-                                Toast.LENGTH_SHORT
-                            ).show()
-                        },
-                        onFailure = { error ->
-                            Toast.makeText(
-                                context,
-                                "Ошибка сохранения: ${error.message}",
-                                Toast.LENGTH_LONG
-                            ).show()
-                        }
-                    )
-                }
-            )
+            ScreenWithTopBar(
+                title = if (stationId == null) "Новая станция" else "Редактирование",
+                onBack = { navController.popBackStack() }
+            ) {
+                val nextDisplayId =
+                    backStackEntry.arguments?.getString("nextDisplayId")?.toIntOrNull()
+                EditStationScreen(
+                    stationId = stationId,
+                    stations = stations,
+                    nextDisplayId = nextDisplayId,
+                    onSaveStation = { stationToSave ->
+                        adminViewModel.saveStation(
+                            station = stationToSave,
+                            onSuccess = {
+                                navController.popBackStack()
+                                Toast.makeText(
+                                    context,
+                                    "Станция сохранена!",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            },
+                            onFailure = { error ->
+                                Toast.makeText(
+                                    context,
+                                    "Ошибка сохранения: ${error.message}",
+                                    Toast.LENGTH_LONG
+                                ).show()
+                            }
+                        )
+                    }
+                )
+            }
         }
         composable(
             route = "edit_announcement_screen?announcementId={announcementId}",
@@ -232,30 +238,35 @@ fun AppNavigation(
             )
         ) { backStackEntry ->
             val announcementId = backStackEntry.arguments?.getString("announcementId")
-            EditAnnouncementScreen(
-                announcementId = announcementId,
-                uiState = uiState,
-                onSaveAnnouncement = { announcementToSave ->
-                    announcementsViewModel.saveAnnouncement(
-                        announcement = announcementToSave,
-                        onSuccess = {
-                            navController.popBackStack()
-                            Toast.makeText(
-                                context,
-                                "Анонс сохранён!",
-                                Toast.LENGTH_SHORT
-                            ).show()
-                        },
-                        onFailure = { error ->
-                            Toast.makeText(
-                                context,
-                                "Ошибка сохранения: ${error.message}",
-                                Toast.LENGTH_LONG
-                            ).show()
-                        }
-                    )
-                }
-            )
+            ScreenWithTopBar(
+                title = if (announcementId == null || announcementId == "null") "Новый анонс" else "Редактирование анонса",
+                onBack = { navController.popBackStack() }
+            ) {
+                EditAnnouncementScreen(
+                    announcementId = announcementId,
+                    uiState = uiState,
+                    onSaveAnnouncement = { announcementToSave ->
+                        announcementsViewModel.saveAnnouncement(
+                            announcement = announcementToSave,
+                            onSuccess = {
+                                navController.popBackStack()
+                                Toast.makeText(
+                                    context,
+                                    "Анонс сохранён!",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            },
+                            onFailure = { error ->
+                                Toast.makeText(
+                                    context,
+                                    "Ошибка сохранения: ${error.message}",
+                                    Toast.LENGTH_LONG
+                                ).show()
+                            }
+                        )
+                    }
+                )
+            }
         }
     }
 }
